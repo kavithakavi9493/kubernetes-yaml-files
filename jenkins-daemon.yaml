@@ -1,0 +1,21 @@
+apiVersion: apps/v1                   # API version for ReplicaSet
+kind: DaemonSet                      # This defines a ReplicaSet resource
+metadata:
+  name: jenkins-replica-set           # Name of the ReplicaSet                  # Namespace where it will be created
+spec:
+  selector:
+    matchLabels:
+      my-pod: webapp              # Selector to match the Pods controlled by this ReplicaSet
+  template:                           # Template for the Pods to be created
+    metadata:
+      labels:
+        my-pod: webapp            # Label that must match the selector
+    spec:
+      containers:
+        - name: jenkins               # Container name
+          image: jenkins/jenkins:lts  # Jenkins image from Docker Hub
+      tolerations:
+        - key: colour
+          operator: "Equal"
+          value: pink
+          effect: NoSchedule

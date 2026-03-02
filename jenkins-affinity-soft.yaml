@@ -1,0 +1,34 @@
+apiVersion: apps/v1                   # API version for ReplicaSet
+kind: Deployment                      # This defines a ReplicaSet resource
+metadata:
+  name: jenkins-replica-set           # Name of the ReplicaSet                  # Namespace where it will be created
+spec:
+  replicas: 4                       # Number of Pod replicas to maintain
+  strategy:
+    type: RollingUpdate             # Update pods one by one without downtime
+    rollingUpdate:
+      maxSurge: 2                   # Max 2 extra pods allowed during update
+      maxUnavailable: 1            # Only 1 pod can be down at a time during update
+  selector:
+    matchLabels:
+      my-pod: webapp              # Selector to match the Pods controlled by this ReplicaSet
+  template:                           # Template for the Pods to be created
+    metadata:
+      labels:
+        my-pod: webapp            # Label that must match the selector
+    spec:
+      containers:
+        - name: jenkins               # Container name
+          image: jenkins/jenkins:alpine  # Jenkins image from Docker Hub
+      
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            preference:
+              matchExpressions:
+              - key: size
+                operator: In
+                values:
+                - big
+                - medium

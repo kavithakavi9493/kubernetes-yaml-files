@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: jenkins
+  namespace: kavi-ns
+  labels:
+    name: webapp  
+spec:
+  containers:
+  - name: jenkins
+    image: jenkins/jenkins:lts
+
+  - name: nginx
+    image: nginx:1.14.2
